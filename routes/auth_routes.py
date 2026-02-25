@@ -12,10 +12,22 @@ def load_user(user_id):
 @auth_bp.route("/register", methods=["GET", "POST"])
 def register():
     if request.method == "POST":
+        full_name = request.form["full_name"]
         username = request.form["username"]
         password = generate_password_hash(request.form["password"])
+        age = request.form["age"]
+        gender = request.form["gender"]
+        role = request.form["role"]
 
-        new_user = User(username=username, password=password)
+        new_user = User(
+            full_name=full_name,
+            username=username,
+            password=password,
+            age=age,
+            gender=gender,
+            role=role
+        )
+
         db.session.add(new_user)
         db.session.commit()
 

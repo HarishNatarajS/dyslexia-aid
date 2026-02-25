@@ -1,2 +1,44 @@
-<h1>Welcome to Dyslexia Aid Dashboard</h1>
-<a href="/logout">Logout</a>
+{% extends "base.html" %} {% block content %}
+
+<div class="bg-white p-8 rounded-xl shadow-lg w-[500px]">
+  <h2 class="text-2xl font-bold text-purple-600 mb-4">
+    Welcome, {{ user.full_name }} 👋
+  </h2>
+
+  <div class="space-y-2 text-gray-700">
+    <p><strong>Username:</strong> {{ user.username }}</p>
+    <p><strong>Age:</strong> {{ user.age }}</p>
+    <p><strong>Gender:</strong> {{ user.gender }}</p>
+    <p><strong>Role:</strong> {{ user.role }}</p>
+  </div>
+
+  <hr class="my-4" />
+
+  <h3 class="text-lg font-semibold text-purple-500 mb-2">
+    Assessment Overview
+  </h3>
+
+  <div class="grid grid-cols-3 gap-4 text-center">
+    <div class="bg-blue-100 p-4 rounded-lg">
+      <p class="font-bold">Reading</p>
+      <p class="text-xl">--</p>
+    </div>
+    <div class="bg-green-100 p-4 rounded-lg">
+      <p class="font-bold">Speech</p>
+      <p class="text-xl">--</p>
+    </div>
+    <div class="bg-yellow-100 p-4 rounded-lg">
+      <p class="font-bold">Writing</p>
+      <p class="text-xl">--</p>
+    </div>
+  </div>
+
+  <a
+    href="/logout"
+    class="block mt-6 text-center bg-red-500 text-white p-2 rounded hover:bg-red-600"
+  >
+    Logout
+  </a>
+</div>
+
+{% endblock %}

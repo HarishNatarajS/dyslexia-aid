@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Dyslexia Aid</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gradient-to-br from-blue-100 to-purple-200 min-h-screen">
+    <nav class="bg-white shadow-md p-4 flex justify-between">
+      <h1 class="text-xl font-bold text-purple-600">Dyslexia Aid</h1>
+      <div>
+        <a href="/login" class="mr-4 text-gray-600 hover:text-purple-600"
+          >Login</a
+        >
+        <a href="/register" class="text-gray-600 hover:text-purple-600"
+          >Register</a
+        >
+      </div>
+    </nav>
+
+    <div class="flex items-center justify-center mt-10">
+      {% block content %}{% endblock %}
+    </div>
+  </body>
+</html>
